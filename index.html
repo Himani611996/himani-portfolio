@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Himani Khullar - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, #1a0f2e 0%, #000 50%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 50%);
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: clamp(1.2em, 3vw, 1.5em);
+            font-weight: 700;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: clamp(20px, 3vw, 40px);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: clamp(0.85em, 1.5vw, 0.95em);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 10px 24px;
+            background: rgba(139, 92, 246, 0.2);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            border-radius: 50px;
+            font-size: clamp(0.8em, 1.5vw, 0.9em);
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        h1 {
+            font-size: clamp(2.5em, 8vw, 5em);
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2em, 3vw, 1.8em);
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .hero-description {
+            font-size: clamp(1em, 2vw, 1.1em);
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: clamp(0.9em, 1.8vw, 1em);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: #fff;
+            border: none;
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #a78bfa, #f472b6);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            border-color: #8b5cf6;
+            background: rgba(139, 92, 246, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .section {
+            padding: clamp(60px, 10vw, 120px) 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(50px, 8vw, 80px);
+        }
+
+        .section-tag {
+            color: #8b5cf6;
+            font-size: clamp(0.8em, 1.5vw, 0.9em);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: clamp(2em, 5vw, 3em);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1em, 2vw, 1.2em);
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: clamp(30px, 4vw, 40px);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-icon {
+            font-size: clamp(2.5em, 5vw, 3em);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .skill-card h3 {
+            font-size: clamp(1.2em, 2.5vw, 1.4em);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .skill-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+            font-size: clamp(0.9em, 1.8vw, 1em);
+        }
+
+        .experience-timeline {
+            position: relative;
+            padding-left: clamp(30px, 5vw, 50px);
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: linear-gradient(180deg, #8b5cf6, #ec4899);
+        }
+
+        .experience-item {
+            margin-bottom: clamp(40px, 6vw, 60px);
+            position: relative;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: clamp(-36px, -5.5vw, -56px);
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: #8b5cf6;
+            border: 4px solid #000;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+        }
+
+        .experience-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: clamp(25px, 4vw, 40px);
+            transition: all 0.3s;
+        }
+
+        .experience-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.2);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .job-title {
+            font-size: clamp(1.2em, 2.5vw, 1.6em);
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .company {
+            color: #8b5cf6;
+            font-size: clamp(1em, 2vw, 1.2em);
+            margin-top: 5px;
+        }
+
+        .duration {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: clamp(0.85em, 1.5vw, 0.95em);
+            padding: 10px 20px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+
+        .responsibilities {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .responsibilities li {
+            padding-left: 30px;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+            position: relative;
+            font-size: clamp(0.9em, 1.8vw, 1em);
+        }
+
+        .responsibilities li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #8b5cf6;
+            font-weight: bold;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: clamp(20px, 3vw, 25px);
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 15px;
+            padding: clamp(25px, 3vw, 30px);
+            transition: all 0.3s;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .project-name {
+            font-size: clamp(1.1em, 2vw, 1.2em);
+            font-weight: 600;
+            color: #ec4899;
+            margin-bottom: 12px;
+        }
+
+        .project-description {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            font-size: clamp(0.9em, 1.6vw, 0.95em);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: clamp(25px, 3.5vw, 35px);
+            display: flex;
+            gap: 20px;
+            align-items: start;
+            transition: all 0.3s;
+            min-height: 120px;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.3);
+        }
+
+        .achievement-icon {
+            font-size: clamp(2em, 4vw, 2.5em);
+            flex-shrink: 0;
+        }
+
+        .achievement-text {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            font-size: clamp(0.9em, 1.8vw, 1em);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+            gap: clamp(20px, 3vw, 30px);
+        }
+
+        .education-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: clamp(30px, 4vw, 40px);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            min-height: 140px;
+        }
+
+        .education-card::before {
+            content: '🎓';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: clamp(80px, 15vw, 120px);
+            opacity: 0.1;
+        }
+
+        .education-card:hover {
+            border-color: rgba(236, 72, 153, 0.5);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(236, 72, 153, 0.2);
+        }
+
+        .degree {
+            font-size: clamp(1.2em, 2.5vw, 1.4em);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .institution {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: clamp(1em, 1.8vw, 1.1em);
+        }
+
+        .year {
+            color: #8b5cf6;
+            font-size: clamp(0.85em, 1.6vw, 0.95em);
+            margin-top: 10px;
+        }
+
+        .contact-section {
+            text-align: center;
+            padding: clamp(80px, 12vw, 150px) 5%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-title {
+            font-size: clamp(2em, 6vw, 3.5em);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-subtitle {
+            font-size: clamp(1em, 2.5vw, 1.3em);
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 50px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(20px, 3vw, 30px);
+            margin-top: 50px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: clamp(0.85em, 1.6vw, 1em);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .contact-item > div {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .contact-item:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background: rgba(139, 92, 246, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.2em, 2vw, 1.3em);
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s;
+            word-break: break-word;
+        }
+
+        .contact-item:hover a {
+            color: #8b5cf6;
+        }
+
+        footer {
+            padding: clamp(30px, 5vw, 40px);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: clamp(0.85em, 1.5vw, 0.95em);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(0, 0, 0, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: left 0.3s;
+                gap: 30px;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5em;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .menu-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 8px);
+            }
+
+            .menu-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .menu-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(7px, -7px);
+            }
+
+            .experience-timeline {
+                padding-left: 25px;
+            }
+
+            .experience-item::before {
+                left: -31px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .duration {
+                align-self: flex-start;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 80px 5%;
+            }
+
+            .skill-card,
+            .experience-card,
+            .project-card,
+            .achievement-card,
+            .education-card {
+                padding: 20px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <nav>
+        <div class="logo">HK</div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" onclick="closeMenu()">About</a></li>
+            <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+            <li><a href="#experience" onclick="closeMenu()">Experience</a></li>
+            <li><a href="#education" onclick="closeMenu()">Education</a></li>
+            <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-badge">👋 Available for opportunities</div>
+            <h1>Himani Khullar</h1>
+            <div class="hero-subtitle">Team Lead & Full Stack Developer</div>
+            <p class="hero-description">
+                Crafting scalable, high-performance web applications with 6+ years of expertise in Angular, Node.js, and cloud technologies. Leading teams to deliver exceptional SaaS solutions.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Get In Touch</a>
+                <a href="#experience" class="btn btn-secondary">View Work</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <div class="section-header">
+            <div class="section-tag">Expertise</div>
+            <h2 class="section-title">Technical Skills</h2>
+            <p class="section-subtitle">A comprehensive toolkit for building modern web applications</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <span class="skill-icon">⚡</span>
+                <h3>Frontend</h3>
+                <p>Angular, JavaScript (ES6+), TypeScript, HTML5, CSS3, jQuery, Bootstrap</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">🚀</span>
+                <h3>Backend</h3>
+                <p>Node.js, Express.js, REST APIs, Microservices Architecture</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">💾</span>
+                <h3>Database</h3>
+                <p>MongoDB, MySQL, Firebase, Redis</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">☁️</span>
+                <h3>DevOps & Cloud</h3>
+                <p>AWS, CI/CD, Git, Docker</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">🛠️</span>
+                <h3>Tools</h3>
+                <p>Postman, Jira, Trello, VS Code, GitHub</p>
+            </div>
+            <div class="skill-card">
+                <span class="skill-icon">👥</span>
+                <h3>Leadership</h3>
+                <p>Team Leadership, Agile/Scrum, Mentorship, Project Management</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <div class="section-header">
+            <div class="section-tag">Journey</div>
+            <h2 class="section-title">Work Experience</h2>
+            <p class="section-subtitle">Building impactful solutions across innovative companies</p>
+        </div>
+        <div class="experience-timeline">
+            <div class="experience-item">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <div class="job-title">Team Lead – Full Stack Development</div>
+                            <div class="company">Outgrow</div>
+                        </div>
+                        <div class="duration">Jul 2021 - Present</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Leading a 7-member cross-functional team delivering data-driven SaaS products</li>
+                        <li>Architected workflow automation engine improving response time by 30%</li>
+                        <li>Drove 25% increase in customer engagement through dynamic calculator integrations</li>
+                        <li>Established coding standards and mentored junior developers</li>
+                        <li>Designed modular APIs with Redis caching for optimal performance</li>
+                    </ul>
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-name">PunjabStartup.com</div>
+                            <p class="project-description">Official Punjab Government Startup Portal with Angular 15, Node.js, and MongoDB Atlas</p>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-name">Outgrow AI Form Builder</div>
+                            <p class="project-description">Dynamic form and chatbot builder with conditional logic and analytics</p>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-name">Outgrow Core Features</div>
+                            <p class="project-description">Built core interactive content modules including quizzes, calculators, and assessments with real-time data visualization</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-card">
+                    <div class="experience-header">
+                        <div>
+                            <div class="job-title">Associate Software Developer</div>
+                            <div class="company">UniRely</div>
+                        </div>
+                        <div class="duration">Sep 2018 - Jul 2021</div>
+                    </div>
+                    <ul class="responsibilities">
+                        <li>Developed MEAN Stack applications for student admission workflows</li>
+                        <li>Created interactive dashboards with Angular and integrated 3rd-party APIs</li>
+                        <li>Enhanced system scalability with RESTful APIs, improving performance by 25%</li>
+                        <li>Supported migration to microservice-based architecture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements" class="section">
+        <div class="section-header">
+            <div class="section-tag">Recognition</div>
+            <h2 class="section-title">Achievements</h2>
+            <p class="section-subtitle">Milestones that define excellence</p>
+        </div>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-text">Employee of the Quarter (Q3 2023) at Outgrow for outstanding leadership and delivery excellence</div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">✨</div>
+                <div class="achievement-text">Delivered 10+ enterprise-grade web solutions with 100% on-time delivery</div>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">👨‍🏫</div>
+                <div class="achievement-text">Mentored 15+ developers, improving onboarding efficiency and reducing turnaround by 20%</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="section">
+        <div class="section-header">
+            <div class="section-tag">Academic Background</div>
+            <h2 class="section-title">Education</h2>
+        </div>
+        <div class="education-grid">
+            <div class="education-card">
+                <div class="degree">M.Tech in Computer Science</div>
+                <div class="institution">Lovely Professional University</div>
+                <div class="year">2019</div>
+            </div>
+            <div class="education-card">
+                <div class="degree">B.Tech in Computer Science</div>
+                <div class="institution">Lovely Professional University</div>
+                <div class="year">2017</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-title">Let's Work Together</div>
+        <div class="contact-subtitle">Have a project in mind? Let's create something amazing.</div>
+        <div class="cta-buttons">
+            <a href="mailto:himanikhullar633@gmail.com" class="btn btn-primary">Send Email</a>
+        </div>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div>himanikhullar633@gmail.com</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📱</div>
+                <div>+91 81950 66677</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div>Jalandhar, India</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">💼</div>
+                <div><a href="https://www.linkedin.com/in/himani-khullar-2b9328113/" target="_blank">LinkedIn Profile</a></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Himani Khullar. Designed with passion & code.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const menuToggle = document.querySelector('.menu-toggle');
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const menuToggle = document.querySelector('.menu-toggle');
+            navLinks.classList.remove('active');
+            menuToggle.classList.remove('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to nav
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '15px 5%';
+            } else {
+                nav.style.padding = '20px 5%';
+            }
+        });
+    </script>
+</body>
+</html>
